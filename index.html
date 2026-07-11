@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Kamu 🌻</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+            touch-action: manipulation; 
+        }
+
+        /* Kebun Bunga Matahari */
+        .sunflower-garden {
+            position: absolute;
+            bottom: -5px;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sunflower {
+            animation: sway 3s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        .sunflower:nth-child(even) {
+            animation-duration: 4s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(10deg); }
+        }
+
+        /* Kontainer Hati */
+        .heart-container {
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.1s;
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        .heart-container:active {
+            transform: scale(0.85);
+        }
+
+        .heart {
+            width: 80px;
+            height: 80px;
+            background-color: #ff2a2a;
+            position: relative;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.2s infinite;
+            box-shadow: 0 0 25px rgba(255, 42, 42, 0.4);
+            margin: 0 auto;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            width: 80px;
+            height: 80px;
+            background-color: #ff2a2a;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart::before { top: -40px; left: 0; }
+        .heart::after { top: 0; left: 40px; }
+
+        .tap-text {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff2a2a;
+            font-size: 16px;
+            font-weight: 900;
+            white-space: nowrap;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1) rotate(-45deg); }
+            15% { transform: scale(1.25) rotate(-45deg); }
+            30% { transform: scale(1) rotate(-45deg); }
+            45% { transform: scale(1.1) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Teks Romantis yang Melayang */
+        .floating-word {
+            position: absolute;
+            font-size: 1.4rem; 
+            font-weight: 900; 
+            pointer-events: none;
+            z-index: 20;
+            text-shadow: 
+                2px 2px 4px rgba(255, 255, 255, 1), 
+                0px 0px 5px rgba(0, 0, 0, 0.2);
+            /* Durasi disesuaikan jadi 3 detik tepat */
+            animation: floatOut 3s forwards ease-out; 
+            left: 50%;
+            top: 50%;
+        }
+
+        /* Teks tertahan agar bisa dibaca, baru pudar di akhir */
+        @keyframes floatOut {
+            0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+            15% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2); opacity: 1; }
+            80% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2); opacity: 1; } 
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" onclick="burstWords()">
+        <div class="heart"></div>
+        <div class="tap-text">Tap aku!</div>
+    </div>
+
+    <div class="sunflower-garden">
+        <div class="sunflower">🌻</div>
+        <div class="sunflower">🌻</div>
+        <div class="sunflower">🌻</div>
+        <div class="sunflower">🌻</div>
+        <div class="sunflower">🌻</div>
+    </div>
+
+    <script>
+        const allWords = [
+            'Sayang', 'Cinta', 'Kasih', 'Manis', 'Duniaku', 'Cantik', 'Kangen', 'Gemes',
+            'Belahan Jiwa', 'Permataku', 'Inspirasiku', 'My Everything', 'Pelita Hati',
+            'Pujaan Hati', 'Teman Hidup', 'Kekasih Hati', 'Mutiara Jiwa', 'Harta Karun',
+            'Cahaya Mataku', 'Tambatan Kasih', 'Cinta Sejati', 'Bintang Hidupku', 'Teman Abadi',
+            'Senyuman Terindah', 'Satu Cinta', 'Kesayanganku', 'Malaikatku', 'Penyemangatku'
+        ];
+
+        function burstWords() {
+            let shuffledWords = [...allWords].sort(() => 0.5 - Math.random());
+            let numWords = 6; 
+            let wordsToDisplay = shuffledWords.slice(0, numWords);
+            
+            for (let i = 0; i < numWords; i++) {
+                setTimeout(() => {
+                    let el = document.createElement('div');
+                    el.innerText = wordsToDisplay[i];
+                    el.className = 'floating-word';
+                    
+                    let angleDeg = 180 + (i * (180 / (numWords - 1))); 
+                    let angleRad = angleDeg * (Math.PI / 180); 
+                    
+                    let radius = 100 + Math.random() * 80; 
+                    
+                    let tx = Math.cos(angleRad) * radius;
+                    let ty = Math.sin(angleRad) * radius - 40; 
+                    
+                    el.style.setProperty('--tx', tx + 'px');
+                    el.style.setProperty('--ty', ty + 'px');
+                    
+                    const colors = ['#cc0000', '#e60000', '#ff1a1a', '#ff3366', '#d92626', '#e63900'];
+                    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    document.body.appendChild(el);
+                    
+                    // Waktu hapus elemen diubah persis ke 3 detik (3000ms)
+                    setTimeout(() => { el.remove(); }, 3000); 
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
